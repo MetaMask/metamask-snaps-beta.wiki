@@ -5,6 +5,8 @@ We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) 
 - [the global `SubtleCrypto` API](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto)
 - A new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this alpha.
 
+Other exceptions can be viewed within [the MetaMask plugin controller](https://github.com/MetaMask/metamask-plugin-beta/blob/4f11f1dae5aa3970500e0adae2baee8b809554f2/app/scripts/controllers/plugins.js#L225-L237).
+
 ## The Plugin `wallet` API
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
