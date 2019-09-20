@@ -102,6 +102,8 @@ wallet.registerRpcMessageHandler(async (originString, requestObject) => {
 })
 ```
 
+### Getting Started
+
 For a quick start on the structure of a plugin you might install, head over to our [plugin starter repo](https://github.com/MetaMask/plugin-starter), and maybe look at its [examples](https://github.com/MetaMask/plugin-starter/tree/master/examples).
 
 To make the `ethereum` API less constricting, [we are exposing nearly every API that MetaMask's UI uses internally](https://github.com/MetaMask/metamask-plugin-beta/blob/f22749a10a4d1433402ea20e8dd31004b4540fc0/app/scripts/controllers/permissions.js#L8-L62) behind a [`metamask_` prefix](https://github.com/MetaMask/metamask-plugin-beta/blob/f22749a10a4d1433402ea20e8dd31004b4540fc0/app/scripts/controllers/permissions.js#L231), and making it available via the [permissions system](https://ethereum-magicians.org/t/web3-login-permissions/3583). If that doesn't make sense to you, hold tight, we are composing docs on that as well.
@@ -118,7 +120,7 @@ The one special API we have shipped for this plugin alpha is an experimental ear
 
 This was a required feature for multiple layer-2  teams, especially ones dealing with unsupported cryptography.
 
-### The Types of APIs We Hope to Add
+## The Types of APIs We Hope to Add
 
 In particular, we are interested in general-purpose permissions that can enable the most use cases with the most obviously safe implementations, and always with a very human-readable description, because that description is how the permission will be represented to an end-user.
 
@@ -133,7 +135,7 @@ Also, still coming is the ability for a plugin to provide its own API to sites t
 
 One of the primary uses of this beta program is for you to figure out what the most important permissions you would need to make a wallet work with your use cases. We're going to be looking for the highest-impact APIs to expose, and we expect managing those, integrating them into our design, and reviewing them for security to become an important part of our work.
 
-### Modifying MetaMask
+## Modifying MetaMask
 
 If that all sounds good to you, you are probably also going to need to get your hands a little dirty, and learn how to modify MetaMask itself. If you're very confident reading our code, maybe you'll jump in, but if you'd like some video tours, here's what we have now:
 
@@ -142,7 +144,7 @@ If that all sounds good to you, you are probably also going to need to get your 
 
 Those videos are a it old, so we'll hope to make some newer videos on editing Metamask itself soon.
 
-#### SES Concerns
+## SES Concerns
 
 Like I mentioned last time, we are using [Secure Ecmascript](https://github.com/Agoric/SES) to sandbox plugins, and limit their access to global scope and prototypes.
 
