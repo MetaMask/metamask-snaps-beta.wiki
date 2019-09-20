@@ -1,0 +1,1 @@
+For a quick start on the structure of a plugin you might install, head over to our [plugin starter repo](https://github.com/MetaMask/plugin-starter), and maybe look at its [examples](https://github.com/MetaMask/plugin-starter/tree/master/examples).
