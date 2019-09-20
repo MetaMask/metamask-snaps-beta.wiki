@@ -1,5 +1,3 @@
-## The Alpha API
-
 We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) that allows you to add a script at runtime which receives almost no authority except for the global [`fetch` API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), and [the global `crypto` API](https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto), and a new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this alpha.
 
 These special methods include:
