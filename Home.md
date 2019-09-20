@@ -1,3 +1,5 @@
 Welcome to the metamask-plugin-beta wiki!
 
-For the moment, the best source of info is from [our second email to the group](https://github.com/MetaMask/metamask-plugin-beta/wiki/Dev-Alpha-Email-2), but we're gradually breaking out the best info into its own pages.
+- [Learn about our motivations for this plugin system](https://github.com/MetaMask/metamask-plugin-beta/wiki/Motivation)
+- [Explore the API we are developing](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API)
+- [Learn more about how it works](https://github.com/MetaMask/metamask-plugin-beta/wiki/Secure-EcmaScript)
