@@ -58,9 +58,7 @@ wallet.registerRpcMessageHandler(async (originString, requestObject) => {
 })
 ```
 
-### Getting Started
-
-For a quick start on the structure of a plugin you might install, head over to our [plugin starter repo](https://github.com/MetaMask/plugin-starter), and maybe look at its [examples](https://github.com/MetaMask/plugin-starter/tree/master/examples).
+## Additional Methods
 
 To make the `ethereum` API less constricting, [we are exposing nearly every API that MetaMask's UI uses internally](https://github.com/MetaMask/metamask-plugin-beta/blob/f22749a10a4d1433402ea20e8dd31004b4540fc0/app/scripts/controllers/permissions.js#L8-L62) behind a [`metamask_` prefix](https://github.com/MetaMask/metamask-plugin-beta/blob/f22749a10a4d1433402ea20e8dd31004b4540fc0/app/scripts/controllers/permissions.js#L231), and making it available via the [permissions system](https://ethereum-magicians.org/t/web3-login-permissions/3583). If that doesn't make sense to you, hold tight, we are composing docs on that as well.
 
