@@ -1,6 +1,6 @@
 Welcome to the MetaMask Plugin Beta Wiki!
 
-![](https://i.imgur.com/34BFX9g.png)
+![](https://i.imgur.com/YIEfTOd.jpg)
 
 - [Learn about our motivations for this plugin system](https://github.com/MetaMask/metamask-plugin-beta/wiki/Motivation)
 - [Explore the current API (unstable!)](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API)
