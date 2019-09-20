@@ -1,6 +1,13 @@
-We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) that allows you to add a script at runtime which receives almost no authority except for the global [`fetch` API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), and [the global `crypto` API](https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto), and a new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this alpha.
+We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) that allows you to add a script at runtime which receives almost no authority except for:
 
-These special methods include:
+- [the global `fetch` API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+- [the global `crypto` API](https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto)
+- [the global `SubtleCrypto` API](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto)
+- A new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this alpha.
+
+## The Plugin `wallet` API
+
+The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
 - `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event interal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134), we should document these soon.
 - `.onUnlock(callback)` to get notified when the wallet is unlocked. Useful when calling app keys (below).
 - `.registerRpcMessageHandler(rpcMessageHandler)` - Discussed below.
