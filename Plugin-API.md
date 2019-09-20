@@ -3,7 +3,7 @@ We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) 
 These special methods include:
 - `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event interal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134), we should document these soon.
 - `.registerRpcMessageHandler(rpcMessageHandler)` - Discussed below.
-- `.getAppKey()` - Discussed below.
+- `.getAppKey()` - Discussed [below](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API#app-keys).
 - `.updatePluginState(yourStateToPersist)` - Used to persist state to our store.
 - `.getPluginState()` - Returns whatever the most recent value you passed to `.updatePluginState()`. Useful when first starting up your plugin to restore its state.
 
