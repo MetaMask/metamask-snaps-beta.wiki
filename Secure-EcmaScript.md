@@ -1,6 +1,6 @@
 ## SES Concerns
 
-We are using [Secure Ecmascript](https://github.com/Agoric/SES) to sandbox plugins, and limit their access to global scope and prototypes. It is not yet completely production ready, but it is built on [Realms, which is a standards-track browser API](https://github.com/tc39/proposal-realms).
+We are using [Secure Ecmascript](https://github.com/Agoric/SES) by [Agoric](https://agoric.com/) to sandbox plugins, and limit their access to global scope and prototypes. It is not yet completely production ready, but it is built on [Realms, which is a standards-track browser API](https://github.com/tc39/proposal-realms).
 
 The underlying Realms shim is already in use in production at both Salesforce and Figma, building confidence in its approach.
 
