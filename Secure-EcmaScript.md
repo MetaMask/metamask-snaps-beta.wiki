@@ -1,5 +1,3 @@
-## SES Concerns
-
 We are using [Secure Ecmascript](https://github.com/Agoric/SES) by [Agoric](https://agoric.com/) to sandbox plugins and limit their access to global scope and prototypes. It is not yet completely production ready, but it is built on [Realms, which is a standards-track browser API](https://github.com/tc39/proposal-realms).
 
 You can watch a wonderful video exploring the motivations and approach they took [here](https://www.youtube.com/watch?v=w9hHHvhZ_HY&list=PLzDw4TTug5O0ywHrOz4VevVTYr6Kj_KtW&index=8&t=0s).
