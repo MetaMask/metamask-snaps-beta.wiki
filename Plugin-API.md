@@ -7,6 +7,8 @@ We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) 
 
 Other exceptions can be viewed within [the MetaMask plugin controller](https://github.com/MetaMask/metamask-plugin-beta/blob/4f11f1dae5aa3970500e0adae2baee8b809554f2/app/scripts/controllers/plugins.js#L225-L237).
 
+These APIs (especially `fetch`) are provided for convenience purposes, and may be subject to replacement with a restricted method in the future, ensuring user consent, and reducing user tracking.
+
 ## The Plugin `wallet` API
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
