@@ -92,6 +92,8 @@ This branch also implements support for an experimental feature which allows a d
 
 This `customViewUrl` is intended to allow the plugin to provide a UI for managing that asset, and can create a branch in its RPC handler for providing special methods to that domain, to allow privileged management. As usual, for this feature to be secure, it relies on highly secure domains, and we continue to work towards secure and reliable ENS/IPFS/Swarm support.
 
+You can request this permission either using the EIP 2255 permissions API, or by adding `"wallet_manageAssets": {}` to the `web3Wallet.initialPermissions` object in your plugin's `package.json`.
+
 The asset schema would be defined in TypeScript like this:
 
 ```typescript
