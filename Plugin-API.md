@@ -85,3 +85,56 @@ At this stage of the plugin system, we have not yet built many APIs specific to 
 The one special API we have shipped for this plugin alpha is an experimental early-version of [EIP 1775](https://ethereum-magicians.org/t/eip-erc-app-keys-application-specific-wallet-accounts/2742). The API for now is very simple: Every plugin can request a unique secret seed based on `hash(script_origin + user_private_key)`. It is available on the plugin global as `wallet.getAppKey()`. This method returns a promise, which resolves to a 32 byte (64 character) hex-encoded string which will be re-generated if the user were to have their computer wiped but restored MetaMask from the same seed phrase. Later on we will probably allow requesting a unique app key per exposed user account, for the sake of coherent persona management.
 
 This was a required feature for multiple layer-2  teams, especially ones dealing with unsupported cryptography.
+
+### Custom Asset Management
+
+This branch also implements support for an experimental feature which allows a domain to create and manage its own custom assets, which appear in the user's wallet and open a custom URL when clicked.
+
+This `customViewUrl` is intended to allow the plugin to provide a UI for managing that asset, and can create a branch in its RPC handler for providing special methods to that domain, to allow privileged management. As usual, for this feature to be secure, it relies on highly secure domains, and we continue to work towards secure and reliable ENS/IPFS/Swarm support.
+
+The asset schema would be defined in TypeScript like this:
+
+```typescript
+type asset = {
+  symbol:string,
+  balance: string,
+  identifier: string,
+  image: string,
+  decimals: number,
+  customViewUrl: string,
+}
+```
+
+An example asset would be:
+```javascript
+const customAsset = {
+  symbol: 'TEST_ASSET',
+  balance: '200000',
+  identifier: 'test:asset',
+  image: YOUR_IMAGE_LINK,
+  decimals: 5,
+  customViewUrl: 'https://metamask.io'
+}
+```
+
+Introduces `wallet_manageAssets` method. Takes two parameters:
+- method name (string)
+- asset options (object)
+
+#### Method name
+
+Method name is one of:
+- `addAsset`
+- `updateAsset`
+- `removeAsset`
+
+And dictates the action to perform. By tucking these methods all behind one restricted method, we are able to ask the user for one permission that allows the permitted domain to perform multiple actions.
+
+#### Asset options object
+
+This object has some required properties:
+- `symbol`: A string for displaying the asset.
+- `balance`: A string representing the full balance (no decimals)
+- `identifier`: An identifier that must be unique to all assets from the requesting domain.
+- `decimals`: A number for how many digits to tuck behind a decimal.
+- `customViewUrl`: A link to a page that can show more details on the asset when selected. This parameter will probably become optional or different in the future, consider it unstable.
