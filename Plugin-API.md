@@ -27,9 +27,9 @@ On the current draft of this branch, adding a plugin is itself a [restricted met
 
 Let's say you were hosting a plugin `example1.json` file on `http://localhost:8080` (eventually we hope to support loading from an ethereum name or ENS address, but we're supporting http first for the beta and local development purposes!). **There are currently two ways to install a plugin**, one eager and one lazy.
 
-### Lazy Loading a Plugin
+### Requesting a Connection to a Plugin
 
-The lazy-loading method is a little simpler to use, and frames the plugin as a message recipient, and only installs the plugin the first time you send a message to it:
+When you request the permission to contact a plugin (as if it were a `restrictedMethod` named `wallet_plugin_${pluginOrigin}`), the user is prompted with a permission. If they consent, the plugin is installed if it is not already, and the application is now able to send messages to the plugin via that same method name.
 
 ```javascript
 // Assume an async function so I can use await:
@@ -50,7 +50,7 @@ await ethereum.send({
 // Once that namespace has been permitted, you can send requests to it!
 const response = await ethereum.send({
   method: pluginNamespace,
-  params: [whateverYourPluginAccepts],
+  params: [yourPluginWillReceiveThisObject],
 })
 
 console.log(response.result)
