@@ -7,3 +7,4 @@ Welcome to the MetaMask Plugin Beta Wiki!
 - [Explore the current API (unstable!)](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API)
 - [Start building a plugin](https://github.com/MetaMask/metamask-plugin-beta/wiki/Getting-Started)
 - [Learn more about how it works](https://github.com/MetaMask/metamask-plugin-beta/wiki/Secure-EcmaScript)
+- [What's left before production?](https://github.com/MetaMask/metamask-plugin-beta/labels/PROD-BLOCKER)
