@@ -42,11 +42,18 @@ cd examples/ping-pong
 mm-plugin serve
 ```
 
-This should give you a message `Server listening on: http://localhost:8082`. You can now visit that in your browser, and if you have installed your plugin branch of MetaMask correctly, you should be able to:
+This should give you a message `Server listening on: http://localhost:8082`. That port, and the build target are configured in the `.mm-config.json` file, or command line arguments. You can now visit that address in your browser, and if you have installed your plugin branch of MetaMask correctly, you should be able to:
 
 1. Click the `connect` button on the site.
 2. Approve the permissions request (which includes the plugin installation!)
-3. Click the "Ping" button to receive a "Pong" from the plugin!
+3. Click the "Ping" button to receive a "Pong" from the plugin.
+
+If you look closely at the `index.html` file, you'll see that sending this ping required two basic API calls:
+
+- Permission to connect to or install the plugin.
+- An API call to the plugin itself.
+
+And if you look in the `index.js` file, you can see just how easy it is to add API methods to connected websites from within a plugin.
 
 You can edit the `index.js` freely, and just run `mm-plugin` again to rebuild the bundle. MetaMask doesn't yet auto-detect updates to the plugin, so you'll have to click "Delete All Plugins" in MetaMask before trying to install again.
 
