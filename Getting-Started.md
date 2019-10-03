@@ -45,16 +45,19 @@ mm-plugin serve
 This should give you a message `Server listening on: http://localhost:8082`. That port, and the build target are configured in the `.mm-config.json` file, or command line arguments. You can now visit that address in your browser, and if you have installed your plugin branch of MetaMask correctly, you should be able to:
 
 1. Click the `connect` button on the site.
-2. Approve the permissions request (which includes the plugin installation!)
-3. Click the "Ping" button to receive a "Pong" from the plugin.
+2. Approve the site's permissions request (which includes the plugin installation!)
+3. Approve the plugin's permissions request (which in this case is permission to show alerts to you, to send its Pong).
+4. Click the "Ping" button to receive a "Pong" from the plugin.
 
-If you look closely at the `index.html` file, you'll see that sending this ping required two basic API calls:
+The permissions the plugin initially requests are configured in its [`package.json`, under the `web3Wallet` key](https://github.com/MetaMask/mm-plugin/blob/55e478fd4a4736edd64da38ad14fa95c625c0433/examples/ping-pong/package.json#L19-L25). This permissions request uses the same schema as an [EIP 2255 permissions request](https://github.com/ethereum/EIPs/issues/2255). ([TypeScript definition](https://github.com/MetaMask/json-rpc-capabilities-middleware/blob/d5dac0eb71009c047c3e94b101e933dfb337ab94/src/%40types/index.d.ts#L40))
+
+If you look closely at the [`index.html`](https://github.com/MetaMask/mm-plugin/blob/master/examples/ping-pong/index.html) file, you'll see that sending this ping required two basic API calls:
 
 - [Request to connect to or install the plugin](https://github.com/MetaMask/metamask-plugin-beta/wiki/Sequence-Diagrams#connecting-to--installing-a-plugin)
 - [Calling the ping method on the plugin](https://github.com/MetaMask/metamask-plugin-beta/wiki/Sequence-Diagrams#calling-a-plugin-method)
 
-And if you look in the `index.js` file, you can see just how easy it is to add API methods to connected websites from within a plugin.
+And if you look in the [`index.js`](https://github.com/MetaMask/mm-plugin/blob/master/examples/ping-pong/index.js) file, you can see just how easy it is to add API methods to connected websites from within a plugin.
 
-You can edit the `index.js` freely, and just run `mm-plugin` again to rebuild the bundle. MetaMask doesn't yet auto-detect updates to the plugin, so you'll have to click "Delete All Plugins" in MetaMask before trying to install again.
+You can edit the [`index.js`](https://github.com/MetaMask/mm-plugin/blob/master/examples/ping-pong/index.js) freely, and just run `mm-plugin` again to rebuild the bundle. MetaMask doesn't yet auto-detect updates to the plugin, so you'll have to click "Delete All Plugins" in MetaMask before trying to install again.
 
 For starting your own plugin, you might want to just copy one of the examples to start!
