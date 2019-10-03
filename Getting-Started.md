@@ -50,8 +50,8 @@ This should give you a message `Server listening on: http://localhost:8082`. Tha
 
 If you look closely at the `index.html` file, you'll see that sending this ping required two basic API calls:
 
-- Permission to connect to or install the plugin.
-- An API call to the plugin itself.
+- [Request to connect to or install the plugin](https://github.com/MetaMask/metamask-plugin-beta/wiki/Sequence-Diagrams#connecting-to--installing-a-plugin)
+- [Calling the ping method on the plugin](https://github.com/MetaMask/metamask-plugin-beta/wiki/Sequence-Diagrams#calling-a-plugin-method)
 
 And if you look in the `index.js` file, you can see just how easy it is to add API methods to connected websites from within a plugin.
 
