@@ -17,6 +17,37 @@ Chrome will auto-reload the extension when it detects a change, but this auto-re
 
 ## Running Plugin Dapps
 
-For a quick start on the structure of a plugin you might install, head over to our [plugin starter repo](https://github.com/MetaMask/plugin-starter), and maybe look at its [examples](https://github.com/MetaMask/plugin-starter/tree/master/examples).
+A plugin has a few parts:
 
-We don't currently have any APIs for customizing the wallet's appearance, but since your plugin can respond to messages from any domain however it likes, you may simply choose a subdomain to host your plugin's interface at, and have your plugin fully trust (provide extra APIs to) that domain. This can give you a wallet-like experience of a trusted UI that is distinct from the many websites that plugin might otherwise be used to interact with.
+- A normal web front-end
+- A `package.json` that defines the plugin and its permissions.
+- A number of bundled files pointed at by the `package.json`.
+
+To help you build those bundled files, we have a utility we call [mm-plugin](https://github.com/MetaMask/mm-plugin).
+
+We recommend you clone that repository, and install it globally with `npm` to start:
+
+```bash
+git clone https://github.com/MetaMask/mm-plugin
+cd mm-plugin
+npm i -g mm-plugin
+```
+
+This gives you some tools you can use right away. You can read them by running `mm-plugin --help`.
+
+To try out your new plugin branch right away, let's try out an example. You can find several interesting examples in [the examples folder](https://github.com/MetaMask/mm-plugin/tree/master/examples). We'll start with the simplest example, `ping-pong`.
+
+```bash
+cd examples/ping-pong
+mm-plugin serve
+```
+
+This should give you a message `Server listening on: http://localhost:8082`. You can now visit that in your browser, and if you have installed your plugin branch of MetaMask correctly, you should be able to:
+
+1. Click the `connect` button on the site.
+2. Approve the permissions request (which includes the plugin installation!)
+3. Click the "Ping" button to receive a "Pong" from the plugin!
+
+You can edit the `index.js` freely, and just run `mm-plugin` again to rebuild the bundle. MetaMask doesn't yet auto-detect updates to the plugin, so you'll have to click "Delete All Plugins" in MetaMask before trying to install again.
+
+For starting your own plugin, you might want to just copy one of the examples to start!
