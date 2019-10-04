@@ -6,10 +6,10 @@ To get started, you'll need to clone and build our special fork of MetaMask:
 git clone git@github.com:MetaMask/metamask-plugin-beta.git
 cd metamask-plugin-beta
 yarn install
-npm start
+yarn start
 ```
 
-`npm start` will auto rebuild MetaMask on any file change. You can then [add your custom build to Chrome](https://metamask.zendesk.com/hc/en-us/articles/360016336611-Revert-Back-to-Earlier-Version-or-Add-Custom-Build-to-Chrome).
+`yarn start` will auto rebuild MetaMask on any file change. You can then [add your custom build to Chrome](https://metamask.zendesk.com/hc/en-us/articles/360016336611-Revert-Back-to-Earlier-Version-or-Add-Custom-Build-to-Chrome).
 
 Chrome will auto-reload the extension when it detects a change, but this auto-reload is not perfectly reliable, so you may want to make a habit of navigating to `chrome://extensions` and clicking the reload icon next to your custom MetaMask:
 
