@@ -27,6 +27,12 @@ The `wallet` API has all the normal APIs that the Ethereum provider has, but als
             "metamask_newUnapprovedTx": {}
         }
         ``` 
+        You can then listen for the event in your plugin as follows:
+        ```
+        wallet.onMetaMaskEvent('newUnapprovedTx', (tx) => {
+            console.log('new tx! ', tx)
+        })
+        ```
 - `.onUnlock(callback)` to get notified when the wallet is unlocked. Useful when calling app keys (below).
 - `.registerRpcMessageHandler(rpcMessageHandler)` - Discussed below.
 - `.getAppKey()` - Discussed [below](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API#app-keys).
