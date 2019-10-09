@@ -13,7 +13,20 @@ These APIs (especially `fetch`) are provided for convenience purposes, and may b
 ## The Plugin `wallet` API
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
-- `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event interal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134), we should document these soon.
+- `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event interal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134).
+    - Events that you can listen for within your plugin include:
+        ```
+        'tx:status-update': 'Be notified when the status of your transactions changes',
+        latest: 'Be notified when the new blocks are added to the blockchain',
+        networkDidChange: 'Be notified when your selected network changes',
+        newUnapprovedTx: 'Be notified with details of your new transactions',
+        ```
+    - To request permission to listen for these events, preface the above event names with `metamask_` in your `package.json`'s `initialPermissions` object. e.g.
+        ```
+        "initialPermissions": {
+            "metamask_newUnapprovedTx": {}
+        }
+        ``` 
 - `.onUnlock(callback)` to get notified when the wallet is unlocked. Useful when calling app keys (below).
 - `.registerRpcMessageHandler(rpcMessageHandler)` - Discussed below.
 - `.getAppKey()` - Discussed [below](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API#app-keys).
