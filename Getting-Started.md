@@ -21,7 +21,7 @@ A plugin has a few parts:
 
 - A normal web front-end
 - A `package.json` that defines the plugin and its permissions.
-- A number of bundled files pointed at by the `package.json`.
+- A source file bundle pointed to in `package.json`.
 
 To help you build those bundled files, we have a utility we call [mm-plugin](https://github.com/MetaMask/mm-plugin).
 
