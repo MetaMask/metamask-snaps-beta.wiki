@@ -2,6 +2,7 @@ Welcome to the MetaMask Plugin Beta Wiki!
 
 ![](https://i.imgur.com/YIEfTOd.jpg)
 
+- [Download the special Developer beta of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/releases/tag/devcon)
 - [Watch an intro video](https://youtu.be/VkvElJY6uLs)
 - [Learn about our motivations for this plugin system](https://github.com/MetaMask/metamask-plugin-beta/wiki/Motivation)
 - [Explore the current API (unstable!)](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API)
