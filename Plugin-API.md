@@ -160,3 +160,20 @@ This object has some required properties:
 - `identifier`: An identifier that must be unique to all assets from the requesting domain.
 - `decimals`: A number for how many digits to tuck behind a decimal.
 - `customViewUrl`: A link to a page that can show more details on the asset when selected. This parameter will probably become optional or different in the future, consider it unstable.
+
+### Recipient Address Auditing
+
+We have added API support for plugin developers that wish to help users determine if the addresses to which they are sending transactions are trustworthy. This api can be used to update the internal metamask state such that recipient addresses on confirmation screens can be rendered with warning or approval methods. The below images show how these will look:
+
+<img src="https://imgur.com/OuxPSIS.jpg" width="300"  />
+<img src="https://imgur.com/Wyi8AU0.jpg" width="300"  />
+
+The `addAddressAudit` method can be requested as part of a plugin's `initialPermissions`. This method receives an object with the following properties:
+- address: the '0x' prefixed public address, of a transaction recipient, to be audited
+- auditor: the name of your plugin, to appear on the transaction confirmation screen
+- status: a string strictly equal to either 'warning' or 'approval', which will be rendered with your audit message; `'warning'`s will be rendered with red text and `'approval'`s will be green text 
+- message: a message to be shown to the user on the transaction confirmation screen
+
+Once the `addAddressAudit` method is called by a plugin, any transaction sent to that address will show the audit message on the transaction's confirmation screen.
+
+Note that to successfully use this api, you will also need to use an event api to be able to identify when new transactions are created. An example plugin that does this can be found here: https://github.com/MetaMask/mm-plugin/tree/master/examples/recipient-address-auditor
