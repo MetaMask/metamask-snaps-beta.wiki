@@ -13,7 +13,7 @@ These APIs (especially `fetch`) are provided for convenience purposes, and may b
 ## The Plugin `wallet` API
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
-- `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event interal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134).
+- `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event internal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134).
     - Events that you can listen for within your plugin include:
         ```
         'tx:status-update': 'Be notified when the status of your transactions changes',
@@ -43,7 +43,7 @@ Additionally, there are more [RPC restricted methods](https://ethereum-magicians
 
 These APIs are not set in stone at all, and are instead meant to be a minimum viable platform for us all to experiment with what it means to make a wallet extensible at runtime.
 
-On the current draft of this branch, adding a plugin is itself a [restricted method](https://ethereum-magicians.org/t/web3-login-permissions/3583), and so getting permission to add a script and adding it is a two-call process. (We will almost certainly tighten this flow up a bit, but we wanted to get it out to you as quckly as possible.) You can see [a few example plugins and compatible dapps on the plugin-starter repository](https://github.com/MetaMask/plugin-starter/tree/master/examples).
+On the current draft of this branch, adding a plugin is itself a [restricted method](https://ethereum-magicians.org/t/web3-login-permissions/3583), and so getting permission to add a script and adding it is a two-call process. (We will almost certainly tighten this flow up a bit, but we wanted to get it out to you as quckly as possible.) You can see [a few example plugins and compatible dapps on the `mm-plugin` repository](https://github.com/MetaMask/mm-plugin/tree/master/examples).
 
 Let's say you were hosting a plugin `example1.json` file on `http://localhost:8080` (eventually we hope to support loading from an ethereum name or ENS address, but we're supporting http first for the beta and local development purposes!). **There are currently two ways to install a plugin**, one eager and one lazy.
 
