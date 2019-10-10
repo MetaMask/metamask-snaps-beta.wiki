@@ -4,7 +4,7 @@ We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) 
 - [the global `XMLHttpRequest` API](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest)
 - [the global `crypto` API](https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto)
 - [the global `SubtleCrypto` API](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto)
-- A new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this alpha.
+- A new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this beta.
 
 Other exceptions can be viewed within [the MetaMask plugin controller](https://github.com/MetaMask/metamask-plugin-beta/blob/4f11f1dae5aa3970500e0adae2baee8b809554f2/app/scripts/controllers/plugins.js#L225-L237).
 
@@ -45,7 +45,7 @@ These APIs are not set in stone at all, and are instead meant to be a minimum vi
 
 On the current draft of this branch, adding a plugin is itself a [restricted method](https://ethereum-magicians.org/t/web3-login-permissions/3583), and so getting permission to add a script and adding it is a two-call process. (We will almost certainly tighten this flow up a bit, but we wanted to get it out to you as quckly as possible.) You can see [a few example plugins and compatible dapps on the `mm-plugin` repository](https://github.com/MetaMask/mm-plugin/tree/master/examples).
 
-Let's say you were hosting a plugin `example1.json` file on `http://localhost:8080` (eventually we hope to support loading from an ethereum name or ENS address, but we're supporting http first for the beta and local development purposes!). **There are currently two ways to install a plugin**, one eager and one lazy.
+Let's say you were hosting a plugin `package.json` file on `http://localhost:8080` (eventually we hope to support loading from an ethereum name or ENS address, but we're supporting http first for the beta and local development purposes!). **There are currently two ways to install a plugin**, one eager and one lazy.
 
 ### Requesting a Connection to a Plugin
 
@@ -102,7 +102,7 @@ At this stage of the plugin system, we have not yet built many APIs specific to 
 
 ### App Keys
 
-The one special API we have shipped for this plugin alpha is an experimental early-version of [EIP 1775](https://ethereum-magicians.org/t/eip-erc-app-keys-application-specific-wallet-accounts/2742). The API for now is very simple: Every plugin can request a unique secret seed based on `hash(script_origin + user_private_key)`. It is available on the plugin global as `wallet.getAppKey()`. This method returns a promise, which resolves to a 32 byte (64 character) hex-encoded string which will be re-generated if the user were to have their computer wiped but restored MetaMask from the same seed phrase. Later on we will probably allow requesting a unique app key per exposed user account, for the sake of coherent persona management.
+The one special API we have shipped for this plugin beta is an experimental early-version of [EIP 1775](https://ethereum-magicians.org/t/eip-erc-app-keys-application-specific-wallet-accounts/2742). The API for now is very simple: Every plugin can request a unique secret seed based on `hash(script_origin + user_private_key)`. It is available on the plugin global as `wallet.getAppKey()`. This method returns a promise, which resolves to a 32 byte (64 character) hex-encoded string which will be re-generated if the user were to have their computer wiped but restored MetaMask from the same seed phrase. Later on we will probably allow requesting a unique app key per exposed user account, for the sake of coherent persona management.
 
 This was a required feature for multiple layer-2  teams, especially ones dealing with unsupported cryptography.
 
