@@ -20,8 +20,8 @@ Chrome will auto-reload the extension when it detects a change, but this auto-re
 A plugin has a few parts:
 
 - A normal web front-end
-- A `package.json` that defines the plugin and its permissions.
-- A source file bundle pointed to by `package.json`.
+- A `package.json` that defines the plugin and its permissions
+- A source file bundle pointed to by `package.json`
 
 To help you build those bundled files, we have a utility we call [mm-plugin](https://github.com/MetaMask/mm-plugin).
 
