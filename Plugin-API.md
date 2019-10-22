@@ -13,6 +13,7 @@ These APIs (especially `fetch`) are provided for convenience purposes, and may b
 ## The Plugin `wallet` API
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
+- `.registerRpcMessageHandler(rpcMessageHandler)` - Used to extend the MetaMask API exposed to dapps. Probably the most powerful method exposed, discussed in detail below.
 - `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event internal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134).
     - Events that you can listen for within your plugin include:
         ```
@@ -33,8 +34,7 @@ The `wallet` API has all the normal APIs that the Ethereum provider has, but als
             console.log('new tx! ', tx)
         })
         ```
-- `.onUnlock(callback)` to get notified when the wallet is unlocked. Useful when calling app keys (below).
-- `.registerRpcMessageHandler(rpcMessageHandler)` - Discussed below.
+- `.onUnlock(callback)` to get notified when the wallet is unlocked. Useful if you need to take some action after the wallet is unlocked.
 - `.getAppKey()` - Discussed [below](https://github.com/MetaMask/metamask-plugin-beta/wiki/Plugin-API#app-keys).
 - `.updatePluginState(yourStateToPersist)` - Used to persist state to our store.
 - `.getPluginState()` - Returns whatever the most recent value you passed to `.updatePluginState()`. Useful when first starting up your plugin to restore its state.
