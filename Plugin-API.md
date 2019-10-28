@@ -14,6 +14,7 @@ These APIs (especially `fetch`) are provided for convenience purposes, and may b
 
 The `wallet` API has all the normal APIs that the Ethereum provider has, but also:
 - `.registerRpcMessageHandler(rpcMessageHandler)` - Used to extend the MetaMask API exposed to dapps. Probably the most powerful method exposed, discussed in detail below.
+- `.registerApiRequestHandler(handler)` - Used to provide an API object to a requesting site, enabling responsive, event-driven APIs.
 - `.onMetaMaskEvent(eventName, callback)` - Just for beta purposes, exposes every event internal to the MetaMask controllers for Transactions, Networks, and Block tracking. You can trace how these are added [here](https://github.com/MetaMask/metamask-plugin-beta/blob/develop/app/scripts/controllers/plugins.js#L128-L134).
     - Events that you can listen for within your plugin include:
         ```
@@ -88,6 +89,34 @@ wallet.registerRpcMessageHandler(async (originString, requestObject) => {
 
   return 'Success!'
 })
+```
+
+### wallet.registerApiRequestHandler(handler)
+
+Alternatively, if you'd like to expose a slightly more flexible or event-driven API to pages, you can register
+
+Allows plugins to define a very flexible JS-based API like [this (example plugin)](https://github.com/MetaMask/mm-plugin/pull/33):
+```javascript
+wallet.registerApiRequestHandler((fromOrigin) => {
+  return {
+    ping: () => 'pong!',
+    on: myEventEmitter.on.bind(myEventEmitter),
+  }
+})
+```
+
+The value returned can be a simple JavaScript object, function, or value. All methods are converted to async methods per [capnode](https://www.npmjs.com/package/capnode). Passing constructors over this handler will not work.
+
+Sites can then request the flexible "index" API like this:
+```javascript
+async function requestIndex () {
+  index = await ethereum.requestIndex()
+  pluginApi = await index.getPluginApi(pluginOrigin)
+
+  // Use the API provided by the plugin here!
+  const pong = await pluginApi.ping()
+}
+
 ```
 
 ## Additional Methods
