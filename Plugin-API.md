@@ -105,7 +105,7 @@ wallet.registerApiRequestHandler((fromOrigin) => {
 })
 ```
 
-The value returned can be a simple JavaScript object, function, or value. All methods are converted to async methods per [capnode](https://www.npmjs.com/package/capnode). Passing constructors over this handler will not work.
+The value returned can be a simple JavaScript object, function, or value. All methods are converted to async methods, as done by [capnode](https://www.npmjs.com/package/capnode), which manages the api transmission under the hood, and so you can read about it to understand the limitations better. Passing constructors over this handler also will not work.
 
 Sites can then request the flexible "index" API like this:
 ```javascript
