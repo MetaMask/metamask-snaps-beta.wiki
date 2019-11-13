@@ -4,7 +4,7 @@ If your plugin needs to have any permissions by default on install, they **must*
 
 It is the plugin developer's responsibility to populate this object and format it per [the `IRequestedPermissions` interface](https://github.com/MetaMask/json-rpc-capabilities-middleware#requestpermissions-irequestedpermissions).
 
-The plugin can request further permissions dynamically after install using [EIP 2255 wallet permissions](https://ethereum-magicians.org/t/web3-login-permissions/3583).
+The plugin can request further permissions dynamically after install using [EIP 2255 wallet permissions](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2255.md).
 
 See the examples in the [`snaps-cli` repository](https://github.com/MetaMask/snaps-cli) for further details.
 
