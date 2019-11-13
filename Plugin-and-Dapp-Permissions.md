@@ -14,6 +14,10 @@ The Snap can request further permissions dynamically after install using `wallet
 
 See the examples in the [`snaps-cli` repository](https://github.com/MetaMask/snaps-cli) for further details.
 
+### A Note on Dapps
+
+As a dapp, calling `ethereum.send('eth_requestAccounts')` (or its **deprecated** alias, `ethereum.enable()`) will only get you the `eth_accounts` permission. We encourage you to skip this method completely in your connection flow, and request `eth_accounts` plus whatever plugins/other methods you need.
+
 ## Getting Permissions
 
 To know whether you possess a certain permission, send a `wallet_getPermissions` request and search over the returned array of permissions objects. The permission name is indicated by the `parentCapability` field.
