@@ -6,7 +6,7 @@ It is the plugin developer's responsibility to populate this object and format i
 
 The plugin can request further permissions dynamically after install using [EIP 2255 wallet permissions](https://ethereum-magicians.org/t/web3-login-permissions/3583).
 
-See the [`mm-plugin` repository](https://github.com/MetaMask/mm-plugin) for further details.
+See the examples in the [`snaps-cli` repository](https://github.com/MetaMask/snaps-cli) for further details.
 
 ## Adding Additional Restricted Methods to MetaMask
 
