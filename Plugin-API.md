@@ -1,4 +1,4 @@
-_Note:_ At the moment, the beta only supports Google Chrome.
+**_Note:_** At the moment, the beta only supports **Google Chrome.**
 
 We have [a fork of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/) that allows you to add a script at runtime which receives almost no authority except for:
 
