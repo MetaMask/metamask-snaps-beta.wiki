@@ -1,5 +1,7 @@
 ## Installing the MetaMask Plugin Beta
 
+_Note:_ At the moment, the beta only supports Google Chrome.
+
 To get started, you'll need to clone and build our special fork of MetaMask:
 
 ```bash
