@@ -1,6 +1,6 @@
 ## Installing the MetaMask Plugin Beta
 
-**_Note:_** At the moment, the beta only supports **Google Chrome**, and it does **not** support Windows.
+**_Note:_** At the moment, the beta **only** supports **Google Chrome**, and it does **not** support Windows.
 
 To get started, you'll need to clone and build our special fork of MetaMask:
 
