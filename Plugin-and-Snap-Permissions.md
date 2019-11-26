@@ -30,4 +30,4 @@ If an untrusted domain needs to know if it's previously been granted a permissio
 
 ## Adding Additional Restricted Methods to MetaMask
 
-To add additional permissions you can request to your custom fork of MetaMask, you will need to add them to the `restrictedMethods` object in [the permissions controller](https://github.com/MetaMask/metamask-plugin-beta/blob/e149a8d9dea1c4ecd13f248227b0b7b298064e5e/app/scripts/controllers/permissions/restrictedMethods.js#L66-L210). These entries follow the format specified by [rpc-cap](https://github.com/MetaMask/rpc-cap).
+To add additional permissions you can request to your custom fork of MetaMask, you will need to add them to the `restrictedMethods` object in [the permissions controller](https://github.com/MetaMask/metamask-snaps-beta/blob/e149a8d9dea1c4ecd13f248227b0b7b298064e5e/app/scripts/controllers/permissions/restrictedMethods.js#L66-L210). These entries follow the format specified by [rpc-cap](https://github.com/MetaMask/rpc-cap).
