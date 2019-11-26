@@ -8,7 +8,7 @@ We have [a fork of MetaMask](https://github.com/MetaMask/metamask-snaps-beta/) t
 - [the global `SubtleCrypto` API](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto)
 - A new special global `wallet` API which is a superset of [the Ethereum provider](https://metamask.github.io/metamask-docs/API_Reference/Ethereum_Provider), with some special methods for the purposes of this beta.
 
-Other exceptions can be viewed within [the MetaMask Snap controller](https://github.com/MetaMask/metamask-snaps-beta/blob/4f11f1dae5aa3970500e0adae2baee8b809554f2/app/scripts/controllers/plugins.js#L225-L237).
+Other exceptions can be viewed within [the MetaMask plugins controller](https://github.com/MetaMask/metamask-snaps-beta/blob/4f11f1dae5aa3970500e0adae2baee8b809554f2/app/scripts/controllers/plugins.js#L225-L237).
 
 These APIs (especially `fetch`) are provided for convenience purposes, and may be subject to replacement with a restricted method in the future, ensuring user consent, and reducing user tracking.
 
