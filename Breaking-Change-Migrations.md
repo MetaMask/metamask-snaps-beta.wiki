@@ -11,7 +11,7 @@ Each **Migration** has a **Summary**, listing the relevant changes in bullets. I
 
 ### Summary
 
-- **[REQUIRED]** When connecting your dapp to MetaMask, replace all references to `wallet_requestPermissions` with `wallet_enable`. That's all you have to do to stay compatible.
+- **[REQUIRED]** When connecting your dapp to MetaMask, replace all references to `wallet_requestPermissions` with `wallet_enable`.
   - You can leave the parameters to `wallet-enable` as-is, but you can also replace `wallet_plugin_pluginName`-like keys with `{ wallet_plugin: { [pluginName]: {} }`.
 - When calling a plugin RPC method, you should use the new `wallet_invokePlugin` method. For example:
   - Instead of `ethereum.send('wallet_plugin_pluginName', [params])`, do `ethereum.send('wallet_invokePlugin, [pluginName, params]`.
