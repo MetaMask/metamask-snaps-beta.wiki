@@ -64,3 +64,5 @@ And if you look in the [`index.js`](https://github.com/MetaMask/snaps-cli/blob/m
 You can edit the [`index.js`](https://github.com/MetaMask/snaps-cli/blob/master/examples/hello-snaps/index.js) freely, and just run `mm-snap build` again to rebuild the bundle. (There is also a `mm-snap watch` command to rebuild automatically.) MetaMask itself doesn't yet auto-detect updates to the Snap, so you'll have to reinstall the Snap when the bundle changes.
 
 For starting your own Snap, you might want to just copy one of the examples to start!
+
+Because we're in early beta, we still introduce breaking changes to Snap-related functionality from time to time. [This page](https://github.com/MetaMask/metamask-snaps-beta/wiki/Breaking-Change-Migrations) maintains a history of all breaking changes, and what you have to do to keep up.
