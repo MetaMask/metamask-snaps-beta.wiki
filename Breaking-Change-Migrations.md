@@ -116,8 +116,8 @@ ethereum.send(
   'wallet_invokePlugin',
   params: [
     'http://localhost:8081',
-    { method: 'hello', params: null },
-  ], // params could be omitted here
+    { method: 'hello', params: [] }, // params could be omitted here
+  ],
 )
 ```
 
