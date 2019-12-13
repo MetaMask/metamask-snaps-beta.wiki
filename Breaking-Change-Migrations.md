@@ -114,7 +114,7 @@ Do this:
 ```javascript
 ethereum.send(
   'wallet_invokePlugin',
-  params: [
+  [
     'http://localhost:8081',
     { method: 'hello', params: [] }, // params could be omitted here
   ],
