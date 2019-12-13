@@ -5,13 +5,13 @@ This page documents how to migrate your code when we introduce breaking changes.
 - **Pull Request or Commit**
   - https://github.com/MetaMask/metamask-snaps-beta/pull/87
 - **Summary**
-  - New Snap installation flow using `ethereum.send('wallet_enable`, ...)`
+  - New Snap installation flow using `ethereum.send('wallet_enable', ...)`
 
 ## Migration
 
 ### TL;DR
 
-- **[REQUIRED]** When connecting your dapp to MetaMask, replace all references to `wallet_requestPermissions` with `wallet_enable`.
+- **[REQUIRED]** When connecting your dapp to MetaMask, replace all references to `wallet_requestPermissions` with `wallet_enable`. That's all you have to do to stay compatible.
   - You can leave the parameters to `wallet-enable` as-is, but you can also replace `wallet_plugin_pluginName`-like keys with `{ wallet_plugin: { [pluginName]: {} }`.
 - When calling a plugin RPC method, you should use the new `wallet_invokePlugin` method. For example:
   - Instead of `ethereum.send('wallet_plugin_pluginName', [params])`, do `ethereum.send('wallet_invokePlugin, [pluginName, params]`.
