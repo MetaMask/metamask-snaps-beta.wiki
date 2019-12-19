@@ -97,7 +97,7 @@ To migrate, all you have to do is request `wallet_enable` instead of `wallet_req
 
 #### `wallet_invokePlugin`
 
-Finally, we introduce one new RPC method:
+Finally, we introduce one more new RPC method:
 ```typescript
 ethereum.send('wallet_invokePlugin', [ pluginName: string, pluginMethodParams: any ]) => any
 ```
