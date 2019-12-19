@@ -2,6 +2,8 @@ This page documents how to migrate your code when we introduce breaking changes.
 
 Each **Migration** has a **Summary**, listing the relevant changes in bullets. If a bullet is marked **[REQUIRED]**, your Snaps and/or Snap-enabled dapps will break unless you make the suggested change.
 
+Please keep in mind that, at this early stage, it is too costly to thoroughly QA all changes to `metamask-snaps-beta#develop`. Consequently, we may introduce inadvertent breaking changes. Therefore, we recommend clearing your plugin and permissions state in the Snaps beta extension before rebuilding with the latest `develop`. Please reach out if you have any questions or concerns.
+
 # December 12, 2019 - New Snap Installation Flow
 
 - **Pull Request or Commit**
