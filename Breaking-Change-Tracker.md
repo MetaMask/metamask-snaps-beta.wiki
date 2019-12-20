@@ -4,6 +4,20 @@ Each **Migration** has a **Summary**, listing the relevant changes in bullets. I
 
 Please keep in mind that, at this early stage, it is too costly to thoroughly QA all changes to `metamask-snaps-beta#develop`. Consequently, we may introduce inadvertent breaking changes. Therefore, we recommend clearing your plugin and permissions state in the Snaps beta extension before rebuilding with the latest `develop`. Please reach out if you have any questions or concerns.
 
+# December 20, 2019 - No Longer Reinstalling Installed/Running Snaps
+
+- **Pull Request or Commit**
+  - https://github.com/MetaMask/metamask-snaps-beta/pull/137
+
+## Migration
+
+### Summary
+
+- **[REQUIRED]** In order to reinstall Snaps, you have to remove them first.
+  - We recommend using the `Delete All Plugins` button in the main extension view. Specific Snaps can also be deleted by deselecting them in the Snaps settings page and clicking `Update`.
+  - Snaps are still installed using `wallet_enable` or `wallet_installPlugins`.
+  - Trivia: In the future, we may add a way for installed/running Snaps to be reinstalled via RPC requests and user confirmation. At the very least, we will add a way for dapps/other Snaps (collectively called _external domains_) to require specific Snap versions.
+
 # December 12, 2019 - New Snap Installation Flow
 
 - **Pull Request or Commit**
