@@ -3,7 +3,9 @@
 ### Platform Support
 
 - **Browser:** We currently only support **Chromium** browsers. Firefox may or may not work.
-- **OS:** We only support ***nix** environments. Windows may or may not work.
+- **OS:** We currently only support ***nix** environments. Windows may or may not work.
+
+We will eventually support the same browsers (Chromium, Firefox, Opera) and operating systems (macOS, Linux, Windows) as the production MetaMask extension.
 
 ### Community
 You can check out the community Telegram channel here: https://t.me/mmsnaps
