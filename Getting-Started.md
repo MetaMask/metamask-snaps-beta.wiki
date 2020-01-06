@@ -1,6 +1,14 @@
-## Installing the MetaMask Snaps Beta
+## Front Matter
 
-**_Note:_** At the moment, the beta **only** supports **Google Chrome**. You may experience issues if developing on Windows. We recommend a *nix environment.
+### Platform Support
+
+- **Browser:** We currently only support **Chromium** browsers. Firefox may or may not work.
+- **OS:** We only support *nix environments. Windows may or may not work.
+
+### Community
+You can check out the community Telegram channel here: https://t.me/mmsnaps
+
+## Installing the MetaMask Snaps Beta
 
 To get started, you'll need to clone and build our special fork of MetaMask:
 
