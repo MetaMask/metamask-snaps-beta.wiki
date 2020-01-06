@@ -3,7 +3,7 @@
 ### Platform Support
 
 - **Browser:** We currently only support **Chromium** browsers. Firefox may or may not work.
-- **OS:** We only support *nix environments. Windows may or may not work.
+- **OS:** We only support ***nix** environments. Windows may or may not work.
 
 ### Community
 You can check out the community Telegram channel here: https://t.me/mmsnaps
