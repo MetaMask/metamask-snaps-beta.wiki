@@ -2,7 +2,8 @@ Welcome to the MetaMask Plugin Beta Wiki!
 
 ![](https://i.imgur.com/YIEfTOd.jpg)
 
-- Check out the community Telegram channel: https://t.me/mmsnaps
+- Check out [the official Keybase team for developer support](https://keybase.io/team/metamask_plugins)
+- Check out an unofficial [community-run Telegram channel](https://t.me/mmsnaps).
 - [Check out the latest breaking changes](https://github.com/MetaMask/metamask-snaps-beta/wiki/Breaking-Change-Migrations)
 - [Download the special Developer beta of MetaMask](https://github.com/MetaMask/metamask-plugin-beta/releases/tag/devcon)
 - [Watch an intro video](https://youtu.be/VkvElJY6uLs)
@@ -12,3 +13,4 @@ Welcome to the MetaMask Plugin Beta Wiki!
 - [Learn more about how it works](https://github.com/MetaMask/metamask-plugin-beta/wiki/Secure-EcmaScript)
 - [Sequence diagrams](https://github.com/MetaMask/metamask-plugin-beta/wiki/Sequence-Diagrams)
 - [What's left before production?](https://github.com/MetaMask/metamask-plugin-beta/labels/PROD-BLOCKER)
+
