@@ -29,6 +29,8 @@ Chrome will auto-reload the extension when it detects a change, but this auto-re
 
 ## Running Snap Dapps
 
+**Note:** Make sure you have [`nvm`](https://github.com/nvm-sh/nvm/blob/master/README.md) installed.
+
 A Snap has a few parts:
 
 - A normal web front-end
@@ -37,15 +39,16 @@ A Snap has a few parts:
 
 To help you build those bundled files, we have a utility we call [snaps-cli](https://github.com/MetaMask/snaps-cli).
 
-We recommend you clone that repository, and install it globally with `npm` to start:
+We recommend you clone that repository, and `npm link` it to start:
 
 ```bash
 git clone https://github.com/MetaMask/snaps-cli
 cd snaps-cli
-npm i -g snaps-cli
+nvm use
+npm link
 ```
 
-This gives you some tools you can use right away. You can read them by running `mm-snap --help`.
+This gives you some tools you can use right away. You can learn more about them by running `mm-snap --help`.
 
 Let's try out an example. You can find several interesting examples in [the examples folder](https://github.com/MetaMask/snaps-cli/tree/master/examples). We'll start with the simplest example, `hello-snaps`.
 
