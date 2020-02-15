@@ -10,7 +10,7 @@ We will eventually support the same browsers and operating systems as the produc
 ### Community
 You can check out the community Telegram channel here: https://t.me/mmsnaps
 
-## Installing the MetaMask Snaps Beta
+## Installing the MetaMask Snaps Beta & `snaps-cli`
 
 To get started, you'll need to clone and build our special fork of MetaMask:
 
