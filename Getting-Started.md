@@ -12,11 +12,14 @@ You can check out the community Telegram channel here: https://t.me/mmsnaps
 
 ## Installing the MetaMask Snaps Beta & `snaps-cli`
 
+**Note:** Make sure you have [`nvm`](https://github.com/nvm-sh/nvm/blob/master/README.md) installed.
+
 To get started, you'll need to clone and build our special fork of MetaMask:
 
 ```bash
 git clone git@github.com:MetaMask/metamask-snaps-beta.git
 cd metamask-snaps-beta
+nvm use
 yarn install
 yarn start
 ```
