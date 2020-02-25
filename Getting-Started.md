@@ -81,4 +81,6 @@ You can edit the [`index.js`](https://github.com/MetaMask/snaps-cli/blob/master/
 
 For starting your own Snap, you might want to just copy one of the examples to start!
 
+You can test the RPC methods for your snap using [inspector-snaps](https://xops.github.io/inspector-snaps/)
+
 Because we're in early beta, we still introduce breaking changes to Snap-related functionality from time to time. [This page](https://github.com/MetaMask/metamask-snaps-beta/wiki/Breaking-Change-Migrations) maintains a history of all breaking changes, and what you have to do to keep up.
