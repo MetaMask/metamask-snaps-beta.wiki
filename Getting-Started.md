@@ -42,13 +42,15 @@ A Snap has a few parts:
 
 To help you build those bundled files, we have a utility we call [snaps-cli](https://github.com/MetaMask/snaps-cli).
 
-We recommend you clone that repository, and `npm link` it to start:
+We recommend you clone that repository, and `yarn link` it to start:
 
 ```bash
 git clone https://github.com/MetaMask/snaps-cli
 cd snaps-cli
 nvm use
-npm link
+yarn
+yarn build
+yarn link
 ```
 
 This gives you some tools you can use right away. You can learn more about them by running `mm-snap --help`.
